@@ -12,6 +12,11 @@ on:
 
 permissions:
   contents: write
+  packages: write
+  pull-requests: write
+  id-token: write  # Required for OIDC
+  checks: write
+  actions: write
 
 jobs:
   validate-pr:
