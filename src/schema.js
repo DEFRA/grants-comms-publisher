@@ -59,7 +59,6 @@ export const commsEventSchema = Joi.object({
   datetime: Joi.date().iso().required(),
   version: Joi.string().max(10).required(),
   application: Joi.string().max(MAX_30).required(),
-  service: Joi.string().max(MAX_30).required(),
   eventData: commsRequestSchema,
 }).required();
 
@@ -70,6 +69,5 @@ export const configSchema = Joi.object({
   }).required(),
   version: Joi.string().max(10),
   generateCorrelationId: Joi.boolean(),
-  service: Joi.string().max(MAX_30),
   application: Joi.string().max(MAX_30),
 }).required();
