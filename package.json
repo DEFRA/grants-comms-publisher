@@ -1,6 +1,6 @@
 {
   "name": "@defra/grants-comms-publisher",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "NPM module for publishing grants communications requests",
   "engines": {
     "node": ">=26.13.1",
