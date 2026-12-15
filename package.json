@@ -1,0 +1,102 @@
+{
+  "name": "@defra/grants-comms-publisher",
+  "version": "0.0.1",
+  "description": "NPM module for publishing grants communications requests",
+  "engines": {
+    "node": ">=26.13.1",
+    "npm": ">=11.10.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DEFRA/grants-comms-publisher.git"
+  },
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "github:release": "npm run publish:changed && npx cdp-github-release @defra/grants-comms-publisher",
+    "lint": "eslint --cache --cache-strategy content \"**/*.{cjs,js}\"",
+    "lint:fix": "npm run lint -- --fix",
+    "prettier": "prettier --check \"**/*.{cjs,js,json}\"",
+    "prettier:fix": "prettier --write \"**/*.{cjs,js,json}\"",
+    "publish:changed": "changeset publish",
+    "test": "TZ=UTC vitest run --coverage",
+    "version:changed": "changeset version",
+    "version:create": "changeset"
+  },
+  "author": "Defra Grants Platform Experience Team",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./publish": "./src/publish.js",
+    "./validate": "./src/validate.js",
+    "./schema": "./src/schema.js",
+    "./constants": "./src/constants.js"
+  },
+  "license": "OGL-UK-3.0",
+  "bugs": {
+    "url": "https://github.com/DEFRA/grants-comms-publisher/issues"
+  },
+  "homepage": "https://github.com/DEFRA/grants-comms-publisher#readme",
+  "dependencies": {
+    "joi": "18.3.2"
+  },
+  "devDependencies": {
+    "@babel/core": "8.1.2",
+    "@babel/preset-env": "8.0.7",
+    "@changesets/changelog-github": "1.0.1",
+    "@changesets/cli": "3.0.3",
+    "@vitest/coverage-v8": "5.1.0",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.0",
+    "neostandard": "0.14.1",
+    "prettier": "3.10.1",
+    "vitest": "5.1.0",
+    "vitest-fetch-mock": "0.4.5"
+  },
+  "overrides": {
+    "eslint": "10.14.0"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-sns": ">=3"
+  },
+  "peerDependenciesMeta": {
+    "@aws-sdk/client-sns": {
+      "optional": true
+    }
+  },
+  "release-it": {
+    "npm": {
+      "publish": false
+    },
+    "github": {
+      "release": true,
+      "releaseName": "Release ${version}",
+      "releaseNotes": "echo ''"
+    },
+    "git": {
+      "commitMessage": "Tagged @defra/grants-comms-publisher ${version}",
+      "tagName": "@defra/grants-comms-publisher-${version}",
+      "requireCleanWorkingDir": false,
+      "commitArgs": [
+        "--no-verify"
+      ]
+    }
+  },
+  "bin": {
+    "cdp-github-release": "ci/release-it.sh"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  }
+}
