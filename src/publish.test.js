@@ -23,7 +23,6 @@ const validRequest = {
   datetime: "2025-12-01T12:51:41.381Z",
   version: "0.0.1",
   application: "GAS",
-  service: "grants-comms",
   eventData: {
     caseReference: "CASE-12345",
     sbi: "800000001",
@@ -121,9 +120,27 @@ describe("publishCommsRequest", () => {
       ).rejects.toThrow("Invalid comms request");
     });
 
+    test("throws when request includes removed service property", async () => {
+      await expect(
+        publishCommsRequest(
+          { ...validRequest, service: "grants-comms" },
+          baseConfig,
+        ),
+      ).rejects.toThrow("Invalid comms request");
+    });
+
     test("throws when config is invalid", async () => {
       await expect(
         publishCommsRequest(validRequest, { sns: {} }),
+      ).rejects.toThrow("Invalid config");
+    });
+
+    test("throws when config includes removed service property", async () => {
+      await expect(
+        publishCommsRequest(validRequest, {
+          ...baseConfig,
+          service: "grants-comms",
+        }),
       ).rejects.toThrow("Invalid config");
     });
   });

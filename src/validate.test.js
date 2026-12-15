@@ -10,7 +10,6 @@ const validBase = {
   datetime: "2025-12-01T12:51:41.381Z",
   version: "1.0.0",
   application: "GAS",
-  service: "grants-comms",
 };
 
 const validCommsData = {
@@ -211,6 +210,16 @@ describe("validateCommsRequest", () => {
       });
       expect(result.valid).toBe(false);
       expect(result.errors.some((e) => e.includes("sbiEmail"))).toBe(true);
+    });
+
+    test("rejects unknown fields in envelope such as service", () => {
+      const result = validateCommsRequest({
+        ...validBase,
+        service: "grants-comms",
+        eventData: validCommsData,
+      });
+      expect(result.valid).toBe(false);
+      expect(result.errors.some((e) => e.includes("service"))).toBe(true);
     });
 
     test("rejects invalid contextType", () => {
