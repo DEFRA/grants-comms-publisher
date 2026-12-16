@@ -1,5 +1,11 @@
 # @defra/grants-comms-publisher
 
+## 0.0.4
+
+### Patch Changes
+
+- ecb456b: Export some constants
+
 ## 0.0.3
 
 ### Patch Changes
