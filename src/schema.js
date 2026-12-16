@@ -1,8 +1,12 @@
 import Joi from "joi";
 import {
+  COMMS_TYPE_EMAIL,
   CONTEXT_AGREEMENT,
   CONTEXT_APPLICATION,
   CONTEXT_CLAIM,
+  RECIPIENT_BOTH,
+  RECIPIENT_CRN,
+  RECIPIENT_SBI,
 } from "./constants.js";
 
 const MAX_30 = 30;
@@ -36,10 +40,15 @@ export const commsRequestSchema = Joi.object({
     .optional(),
 
   // The specific type of communication to be sent (enumerated indicator)
-  commsType: Joi.string().valid("email").required().default("email"),
+  commsType: Joi.string()
+    .valid(COMMS_TYPE_EMAIL)
+    .required()
+    .default(COMMS_TYPE_EMAIL),
 
   // Who should receive the communication
-  recipient: Joi.string().valid("sbi", "crn", "both").required(),
+  recipient: Joi.string()
+    .valid(RECIPIENT_SBI, RECIPIENT_CRN, RECIPIENT_BOTH)
+    .required(),
 
   // Reply to Id indicates a specific reply-to address to use for the communication (or default no reply to)
   replyToId: Joi.string().max(MAX_50).optional(),
