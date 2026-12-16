@@ -2,8 +2,7 @@ import crypto from "node:crypto";
 import { PublishCommand } from "@aws-sdk/client-sns";
 import { validateCommsRequest } from "./validate.js";
 import { configSchema } from "./schema.js";
-
-const DEFAULT_VERSION = "0.0.1";
+import { DEFAULT_VERSION } from "./constants.js";
 
 function applyDefaults(request, config) {
   const defaults = {
